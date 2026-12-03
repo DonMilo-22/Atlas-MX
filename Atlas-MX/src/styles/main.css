@@ -342,3 +342,12 @@ h1.brand{min-width:0;gap:0}
 .sp-mun-btn{flex:0 0 auto;width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;border:0;border-radius:12px;background:var(--obsidiana);color:#fff;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-align:left}
 .sp-mun-btn span{flex:1}
 .sp-mun-btn:hover{background:#2C3B37}
+
+/* Pie de página con la firma del proyecto */
+.site-footer{flex:0 0 auto;display:flex;justify-content:center;padding:9px 16px;border-top:1px solid var(--hair);background:var(--paper);font-size:.8rem;color:var(--jade)}
+.site-footer p{margin:0}
+.site-footer-author{padding:0;border:0;background:none;color:var(--obsidiana);font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--rosa);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.site-footer-author:hover{color:var(--rosa)}
+.site-footer-author:focus-visible{outline:2px solid var(--rosa);outline-offset:3px;border-radius:3px}
+.site-footer-team{font-weight:600;color:var(--obsidiana)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -5,6 +5,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import MexicoMap from './components/MexicoMap';
 import MapControls from './components/MapControls';
 import StatePanel from './components/StatePanelV2';
+import SiteFooter from './components/SiteFooter';
 import useFavorites from './hooks/useFavorites';
 import { loadStateTourism, toPlace } from './data/tourism';
 
@@ -14,6 +15,7 @@ const MunicipalityModal = lazy(() => import('./components/MunicipalityModalV2'))
 const PlaceExplorer = lazy(() => import('./components/PlaceExplorer'));
 const DestinationGuide = lazy(() => import('./components/DestinationGuide'));
 const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer'));
+const AuthorCard = lazy(() => import('./components/AuthorCard'));
 
 const MIN_ZOOM = 0.8;
 const MAX_ZOOM = 6;
@@ -28,6 +30,7 @@ export default function App() {
   const [selectedState, setSelectedState] = useState(readStateFromUrl);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [authorOpen, setAuthorOpen] = useState(false);
   const [mapsModal, setMapsModal] = useState(null);
   // Un único panel abierto a la vez: 'municipios' | 'guia' | 'favoritos'. El explorador de lugares se abre encima.
   const [openTool, setOpenTool] = useState(null);
@@ -148,12 +151,18 @@ export default function App() {
           onOpenGuide={openGuide}
         />
       </main>
+      <SiteFooter onOpenAuthor={() => setAuthorOpen(true)} />
 
       <ErrorBoundary key={`${openTool}-${selectedState?.cve || ''}`} onReset={() => { setOpenTool(null); setMapsModal(null); }}>
       <Suspense fallback={<div className="lazy-modal-fallback" role="status" aria-live="polite">Cargando…</div>}>
         {openTool === 'municipios' && selectedState && <MunicipalityModal state={selectedState} isOpen onClose={closeTool} onOpenLocationMap={handleOpenLocationMap} />}
         {openTool === 'guia' && selectedState && <DestinationGuide key={selectedState.cve} state={selectedState} isOpen initialCategory={guideCategory?.category || null} initialItemId={guideCategory?.itemId || null} onClose={closeTool} onOpenPlace={handleOpenPlace} onOpenLocationMap={handleOpenLocationMap} isFavorite={isFavorite} onToggleFavorite={toggleFavorite} />}
         {openTool === 'favoritos' && <FavoritesDrawer isOpen favorites={favorites} onClose={closeTool} onOpenFavorite={handleOpenFavorite} onRemove={toggleFavorite} />}
+      </Suspense>
+      </ErrorBoundary>
+      <ErrorBoundary key={`author-${authorOpen}`} onReset={() => setAuthorOpen(false)}>
+      <Suspense fallback={null}>
+        {authorOpen && <AuthorCard isOpen onClose={() => setAuthorOpen(false)} />}
       </Suspense>
       </ErrorBoundary>
       <ErrorBoundary key={`explorer-${mapsModal?.placeName || ''}`} onReset={() => setMapsModal(null)}>
